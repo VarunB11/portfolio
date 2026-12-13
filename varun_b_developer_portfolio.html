@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varun B | Software Developer & Cloud/AI Enthusiast</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js for interactive Fitness Tracker Preview -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 inset-x-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo with Clean VB Monogram Badge -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-indigo-500 to-cyan-500 flex items-center justify-center text-white font-mono font-bold text-base tracking-tighter shadow-md group-hover:scale-105 transition-transform">
+                        VB
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white leading-none">VARUN <span class="text-brand-600 dark:text-brand-400">B</span></span>
+                        <span class="text-[10px] font-mono text-slate-500 dark:text-slate-400 tracking-wider uppercase mt-0.5">Software Developer</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About</a>
+                    <a href="#skills" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Skills</a>
+                    <a href="#projects" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Projects</a>
+                    <a href="#certifications" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Certifications</a>
+                    <a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Action Controls -->
+                <div class="flex items-center gap-3">
+                    <!-- Theme Toggle Button -->
+                    <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden text-slate-700"></i>
+                    </button>
+
+                    <!-- Hire / Contact CTA -->
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium shadow-sm hover:shadow transition-all">
+                        <span>Get in Touch</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-3 pb-5 space-y-2">
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">About</a>
+            <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Skills</a>
+            <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Projects</a>
+            <a href="#certifications" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Certifications</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-brand-600 dark:text-brand-400 font-semibold">Contact Me</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-16">
+
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden py-20 sm:py-28 lg:py-32">
+            <!-- Decorative Ambient Blobs -->
+            <div class="absolute top-10 left-1/4 w-72 h-72 bg-brand-400/20 dark:bg-brand-600/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob pointer-events-none"></div>
+            <div class="absolute top-20 right-1/4 w-72 h-72 bg-cyan-400/20 dark:bg-cyan-600/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl animate-blob animation-delay-2000 pointer-events-none"></div>
+
+            <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Hero Left Column -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800/60 text-brand-700 dark:text-brand-300 text-xs font-mono font-medium">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                            </span>
+                            Available for Opportunities
+                        </div>
+
+                        <div class="space-y-3">
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+                                Hi, I'm <span class="bg-gradient-to-r from-brand-600 via-indigo-500 to-cyan-500 bg-clip-text text-transparent">VARUN B</span>
+                            </h1>
+                            <p class="text-base sm:text-lg font-mono font-medium text-slate-600 dark:text-slate-300">
+                                Software Developer <span class="text-brand-500 mx-1">|</span> AI &amp; Cloud Enthusiast <span class="text-brand-500 mx-1">|</span> Python &amp; SQL
+                            </p>
+                        </div>
+
+                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            Enthusiastic and quick to learn, I bring strong organisational and communication skills. Capable of working well both independently and in team, I excel in adapting to new challenges. With proactive approach and genuine interest in continuous development, I am eager to contribute and grow in this role.
+                        </p>
+
+                        <!-- Quick-Copy Contact Pills & Primary Actions -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                            <button onclick="copyToClipboard('bvarunb1@gmail.com', 'Email')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 text-slate-700 dark:text-slate-200 text-sm font-medium shadow-sm transition-all group">
+                                <i data-lucide="mail" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+                                <span>bvarunb1@gmail.com</span>
+                                <i data-lucide="copy" class="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-500 transition-colors"></i>
+                            </button>
+
+                            <button onclick="copyToClipboard('8137880602', 'Phone number')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 text-slate-700 dark:text-slate-200 text-sm font-medium shadow-sm transition-all group">
+                                <i data-lucide="phone" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+                                <span>8137880602</span>
+                                <i data-lucide="copy" class="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-500 transition-colors"></i>
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all">
+                                <span>Explore Projects</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#certifications" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm transition-all">
+                                <i data-lucide="award" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+                                <span>View 10 Certifications</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Hero Right Column: Code-Themed Developer Profile Card -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-md group">
+                            <!-- Ambient Glow -->
+                            <div class="absolute -inset-1.5 rounded-3xl bg-gradient-to-tr from-brand-600 via-indigo-500 to-cyan-400 opacity-30 dark:opacity-45 blur-xl group-hover:opacity-65 transition-opacity duration-500 pointer-events-none"></div>
+
+                            <!-- Terminal / Code Profile Card -->
+                            <div class="relative rounded-3xl bg-slate-900 dark:bg-slate-900/95 border border-slate-800 p-5 sm:p-6 shadow-2xl text-slate-100">
+                                <!-- Window Controls Bar -->
+                                <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-3 h-3 rounded-full bg-rose-500/90"></span>
+                                        <span class="w-3 h-3 rounded-full bg-amber-400/90"></span>
+                                        <span class="w-3 h-3 rounded-full bg-emerald-500/90"></span>
+                                    </div>
+                                    <span class="text-xs font-mono text-slate-400">varun_profile.py</span>
+                                    <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-brand-950 text-brand-300 border border-brand-800/60">Python 3.12</span>
+                                </div>
+
+                                <!-- Code Block Content -->
+                                <pre class="font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto text-slate-300"><code><span class="text-indigo-400">class</span> <span class="text-cyan-300 font-semibold">DeveloperProfile</span>:
+    <span class="text-slate-400">def</span> <span class="text-amber-300">__init__</span>(<span class="text-rose-300">self</span>):
+        <span class="text-rose-300">self</span>.name = <span class="text-emerald-300">"VARUN B"</span>
+        <span class="text-rose-300">self</span>.email = <span class="text-emerald-300">"bvarunb1@gmail.com"</span>
+        <span class="text-rose-300">self</span>.phone = <span class="text-emerald-300">"8137880602"</span>
+        <span class="text-rose-300">self</span>.languages = [
+            <span class="text-emerald-300">"Python"</span>, <span class="text-emerald-300">"C"</span>, <span class="text-emerald-300">"Java"</span>, <span class="text-emerald-300">"SQL"</span>
+        ]
+        <span class="text-rose-300">self</span>.domains = [
+            <span class="text-emerald-300">"Generative AI"</span>,
+            <span class="text-emerald-300">"Cloud Computing"</span>
+        ]
+        <span class="text-rose-300">self</span>.certifications = <span class="text-amber-300">10</span></code></pre>
+
+                                <!-- Quick Stats Footer -->
+                                <div class="grid grid-cols-3 gap-2.5 mt-5 pt-4 border-t border-slate-800 text-center">
+                                    <div class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/60">
+                                        <div class="text-base sm:text-lg font-bold text-white">10</div>
+                                        <div class="text-[11px] text-slate-400">Certifications</div>
+                                    </div>
+                                    <div class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/60">
+                                        <div class="text-base sm:text-lg font-bold text-brand-400">6</div>
+                                        <div class="text-[11px] text-slate-400">Core Skills</div>
+                                    </div>
+                                    <div class="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700/60">
+                                        <div class="text-base sm:text-lg font-bold text-emerald-400">2026</div>
+                                        <div class="text-[11px] text-slate-400">Latest Certs</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="py-16 sm:py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center space-y-4 mb-12">
+                    <span class="text-xs font-mono font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Professional Summary</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">About Me</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    <!-- Executive Summary & Contact Card (No Photo) -->
+                    <div class="lg:col-span-4">
+                        <div class="h-full rounded-2xl bg-slate-50 dark:bg-slate-900 p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-6">
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-600 to-cyan-500 flex items-center justify-center text-white font-mono font-bold text-lg shadow-sm">
+                                        VB
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+                                        Open to Work
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <h3 class="font-bold text-slate-900 dark:text-white text-xl">VARUN B</h3>
+                                    <p class="text-sm text-brand-600 dark:text-brand-400 font-medium mt-0.5">Software Developer &amp; AI/Cloud Learner</p>
+                                </div>
+
+                                <div class="space-y-2.5 pt-3 border-t border-slate-200 dark:border-slate-800 text-sm">
+                                    <div class="flex items-center gap-2.5 text-slate-600 dark:text-slate-300">
+                                        <i data-lucide="mail" class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0"></i>
+                                        <span class="font-mono text-xs truncate">bvarunb1@gmail.com</span>
+                                    </div>
+                                    <div class="flex items-center gap-2.5 text-slate-600 dark:text-slate-300">
+                                        <i data-lucide="phone" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0"></i>
+                                        <span class="font-mono text-xs">8137880602</span>
+                                    </div>
+                                    <div class="flex items-center gap-2.5 text-slate-600 dark:text-slate-300">
+                                        <i data-lucide="award" class="w-4 h-4 text-amber-500 shrink-0"></i>
+                                        <span class="text-xs">Google, IBM, Microsoft &amp; Infosys Certified</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a href="#contact" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-brand-600 dark:hover:bg-brand-400 dark:hover:text-slate-950 font-semibold text-xs text-center transition-colors">
+                                Connect Directly
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Professional Summary & Strengths Column -->
+                    <div class="lg:col-span-8 space-y-6">
+                        <div class="bg-slate-50 dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                            <p class="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
+                                Enthusiastic and quick to learn, I bring strong <strong class="text-slate-900 dark:text-white font-semibold">organisational and communication skills</strong>. Capable of working well both independently and in team, I excel in adapting to new challenges.
+                            </p>
+                            <p class="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
+                                With proactive approach and genuine interest in continuous development, I am eager to contribute and grow in this role—backed by verified credentials across <strong class="text-brand-600 dark:text-brand-400 font-semibold">Google, IBM, Microsoft, and Infosys Springboard</strong>.
+                            </p>
+                        </div>
+
+                        <!-- Core Strengths Cards -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-4">
+                                <div class="p-3 rounded-xl bg-brand-100 dark:bg-brand-950 text-brand-600 dark:text-brand-400 shrink-0">
+                                    <i data-lucide="zap" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-slate-900 dark:text-white">Quick Adaptability</h3>
+                                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Rapidly mastering emerging technologies from Cloud infrastructure to Generative AI.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-4">
+                                <div class="p-3 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 shrink-0">
+                                    <i data-lucide="users" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-slate-900 dark:text-white">Independent & Team Ready</h3>
+                                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Strong communication and organisational habits that keep projects on track.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section id="skills" class="py-16 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                    <div>
+                        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Capabilities & Stack</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Technical Skills</h2>
+                    </div>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md">
+                        Click on any skill badge to highlight related projects and certifications across my portfolio.
+                    </p>
+                </div>
+
+                <!-- Skill Categories Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Category 1: Programming Languages -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
+                            <i data-lucide="code-2" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Programming</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="selectSkill('Python')" class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-brand-600 hover:text-white dark:hover:bg-brand-600 transition-colors">Python</button>
+                            <button onclick="selectSkill('C Programming')" class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-brand-600 hover:text-white dark:hover:bg-brand-600 transition-colors">C Programming</button>
+                            <button onclick="selectSkill('Java')" class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-brand-600 hover:text-white dark:hover:bg-brand-600 transition-colors">Java</button>
+                        </div>
+                    </div>
+
+                    <!-- Category 2: Databases -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+                            <i data-lucide="database" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Databases</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="selectSkill('SQL')" class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-600 transition-colors">SQL</button>
+                            <button onclick="selectSkill('Database Management')" class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-600 transition-colors">Relational Schema</button>
+                        </div>
+                    </div>
+
+                    <!-- Category 3: Emerging Tech & Cloud -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-11 h-11 rounded-xl bg-cyan-50 dark:bg-cyan-950/80 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-4">
+                            <i data-lucide="cloud" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Cloud & AI</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="selectSkill('Generative AI')" class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-cyan-600 hover:text-white dark:hover:bg-cyan-600 transition-colors">Generative AI</button>
+                            <button onclick="selectSkill('Cloud Computing')" class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-cyan-600 hover:text-white dark:hover:bg-cyan-600 transition-colors">Cloud Computing</button>
+                        </div>
+                    </div>
+
+                    <!-- Category 4: Design & Tools -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
+                            <i data-lucide="layout" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Design & GUI</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="selectSkill('UI/UX Design')" class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-amber-600 hover:text-white dark:hover:bg-amber-600 transition-colors">UI/UX Design</button>
+                            <button onclick="selectSkill('Tkinter GUI')" class="skill-pill px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-amber-600 hover:text-white dark:hover:bg-amber-600 transition-colors">Tkinter GUI</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Skill Insight Banner -->
+                <div id="skill-insight" class="hidden mt-6 p-4 rounded-xl bg-brand-50 dark:bg-brand-950/50 border border-brand-200 dark:border-brand-800 flex items-center justify-between gap-4 animate-fade-in">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-brand-600 dark:text-brand-400 shrink-0"></i>
+                        <p id="skill-insight-text" class="text-sm text-slate-800 dark:text-slate-200"></p>
+                    </div>
+                    <button onclick="clearSkillInsight()" class="text-xs font-medium text-slate-500 hover:text-slate-800 dark:hover:text-white px-2.5 py-1 rounded-lg bg-white/70 dark:bg-slate-800">Reset</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects Section -->
+        <section id="projects" class="py-16 sm:py-24 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-12">
+                    <span class="text-xs font-mono font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Software Engineering</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Featured Projects</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-2">
+                        Explore the architecture and launch live interactive simulations for each application.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Project 1: Fitness Tracker -->
+                    <article class="group rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <!-- Visual Header Banner -->
+                        <div class="relative h-52 bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 p-6 flex flex-col justify-between text-white overflow-hidden">
+                            <div class="absolute right-4 bottom-2 opacity-15 group-hover:scale-110 transition-transform duration-500">
+                                <i data-lucide="activity" class="w-36 h-36"></i>
+                            </div>
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-mono font-medium">Desktop App & Analytics</span>
+                                <span class="p-2 rounded-xl bg-white/15 backdrop-blur-sm">
+                                    <i data-lucide="line-chart" class="w-5 h-5"></i>
+                                </span>
+                            </div>
+                            <div class="relative z-10">
+                                <h3 class="text-2xl font-bold tracking-tight">Fitness Tracker</h3>
+                                <p class="text-emerald-100 text-sm mt-1">Daily Workout, Nutrition & Weight Progress Visualizer</p>
+                            </div>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+                            <div class="space-y-4">
+                                <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                                    Provides a daily schedule of workouts and food habits while tracking body weight gain or weight loss over time. Every progress milestone is plotted as an interactive graph for clear visual representation, backed by a Python Tkinter GUI and persistent SQL database storage.
+                                </p>
+
+                                <!-- Key Highlights -->
+                                <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                                    <li class="flex items-center gap-2">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                        <span>Daily workout routines & dietary habit scheduling</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                        <span>Automated graphical plotting for weight gain/loss trends</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                        <span>SQL relational storage integrated with Tkinter desktop UI</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-800">
+                                <!-- Tech Stack Tags -->
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">Python</span>
+                                    <span class="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">Tkinter GUI</span>
+                                    <span class="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">SQL Database</span>
+                                    <span class="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">Data Visualization</span>
+                                </div>
+
+                                <!-- Interactive Demo Button -->
+                                <button onclick="openProjectModal('fitness')" class="w-full py-3 px-4 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-emerald-600 dark:hover:bg-emerald-400 dark:hover:text-slate-950 font-semibold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
+                                    <i data-lucide="play-circle" class="w-4 h-4"></i>
+                                    Launch Interactive Preview
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Bidding Platform -->
+                    <article class="group rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <!-- Visual Header Banner -->
+                        <div class="relative h-52 bg-gradient-to-br from-brand-600 via-indigo-600 to-purple-700 p-6 flex flex-col justify-between text-white overflow-hidden">
+                            <div class="absolute right-4 bottom-2 opacity-15 group-hover:scale-110 transition-transform duration-500">
+                                <i data-lucide="gavel" class="w-36 h-36"></i>
+                            </div>
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-mono font-medium">Digital Marketplace</span>
+                                <span class="p-2 rounded-xl bg-white/15 backdrop-blur-sm">
+                                    <i data-lucide="trending-up" class="w-5 h-5"></i>
+                                </span>
+                            </div>
+                            <div class="relative z-10">
+                                <h3 class="text-2xl font-bold tracking-tight">Bidding Platform</h3>
+                                <p class="text-indigo-100 text-sm mt-1">Real-Time Competitive Auction Marketplace</p>
+                            </div>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+                            <div class="space-y-4">
+                                <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                                    An online digital marketplace where buyers and sellers interact through competitive bidding to purchase or sell products and services. Moving beyond static fixed-price models, the platform empowers buyers to place dynamic bids and sellers to enforce reserve prices or accept highest offers.
+                                </p>
+
+                                <!-- Key Highlights -->
+                                <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                                    <li class="flex items-center gap-2">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500 shrink-0"></i>
+                                        <span>Competitive real-time bid placement & increment validation</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500 shrink-0"></i>
+                                        <span>Seller controls for minimum reserve prices & offer acceptance</span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500 shrink-0"></i>
+                                        <span>Transactional database architecture for listings & bid histories</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-800">
+                                <!-- Tech Stack Tags -->
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800/60">Marketplace Architecture</span>
+                                    <span class="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800/60">Database Management</span>
+                                    <span class="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800/60">Full-Stack Web</span>
+                                </div>
+
+                                <!-- Interactive Demo Button -->
+                                <button onclick="openProjectModal('bidding')" class="w-full py-3 px-4 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-brand-600 dark:hover:bg-brand-400 dark:hover:text-slate-950 font-semibold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
+                                    <i data-lucide="play-circle" class="w-4 h-4"></i>
+                                    Launch Interactive Preview
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section id="certifications" class="py-16 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+                    <div>
+                        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Continuous Learning</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Certifications & Credentials</h2>
+                        <p class="text-slate-600 dark:text-slate-400 mt-2">
+                            Verified coursework across AI, Cloud Computing, Python, C, and UI/UX Design (2024 – 2026).
+                        </p>
+                    </div>
+
+                    <!-- Issuer Filter Badges -->
+                    <div id="cert-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter certifications by issuer">
+                        <button data-filter="All" class="cert-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all">
+                            All (10)
+                        </button>
+                        <button data-filter="Google" class="cert-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+                            Google (4)
+                        </button>
+                        <button data-filter="IBM" class="cert-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+                            IBM (3)
+                        </button>
+                        <button data-filter="Microsoft" class="cert-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+                            Microsoft (1)
+                        </button>
+                        <button data-filter="Infosys" class="cert-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+                            Infosys Springboard (2)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Certifications Grid (Populated via JS for smooth filtering) -->
+                <div id="certifications-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Dynamic cards inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 sm:py-24 bg-white dark:bg-slate-900/50 border-t border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    <!-- Contact Info Column -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">Let's Connect</span>
+                            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Get In Touch</h2>
+                            <p class="text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+                                Looking for an adaptable developer with strong foundations in Python, SQL, Cloud, and AI? Feel free to reach out directly or send a message using the form.
+                            </p>
+                        </div>
+
+                        <!-- Direct Contact Cards -->
+                        <div class="space-y-4 pt-2">
+                            <!-- Email Card -->
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+                                <div class="flex items-center gap-3.5 min-w-0">
+                                    <div class="w-11 h-11 rounded-xl bg-brand-100 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                                        <i data-lucide="mail" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Email Address</div>
+                                        <a href="mailto:bvarunb1@gmail.com" class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-400 truncate block">
+                                            bvarunb1@gmail.com
+                                        </a>
+                                    </div>
+                                </div>
+                                <button onclick="copyToClipboard('bvarunb1@gmail.com', 'Email')" aria-label="Copy Email" class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:border-brand-400 transition-colors shrink-0">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <!-- Phone Card -->
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+                                <div class="flex items-center gap-3.5 min-w-0">
+                                    <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                        <i data-lucide="phone" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Phone Number</div>
+                                        <a href="tel:8137880602" class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 truncate block">
+                                            8137880602
+                                        </a>
+                                    </div>
+                                </div>
+                                <button onclick="copyToClipboard('8137880602', 'Phone number')" aria-label="Copy Phone Number" class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-400 transition-colors shrink-0">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Contact Form Column -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" class="p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="sender-name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Your Name</label>
+                                    <input type="text" id="sender-name" required placeholder="Jane Doe" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all text-sm">
+                                </div>
+                                <div>
+                                    <label for="sender-email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Your Email</label>
+                                    <input type="email" id="sender-email" required placeholder="jane@company.com" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="message-subject" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Subject</label>
+                                <input type="text" id="message-subject" required placeholder="Software Developer Opportunity / Project Collaboration" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all text-sm">
+                            </div>
+
+                            <div>
+                                <label for="message-body" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
+                                <textarea id="message-body" rows="4" required placeholder="Hi Varun, I reviewed your portfolio and would love to discuss..." class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all text-sm resize-none"></textarea>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                                <span class="text-xs text-slate-500 dark:text-slate-400">
+                                    Direct delivery to <span class="font-mono">bvarunb1@gmail.com</span>
+                                </span>
+                                <button type="submit" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                    Send Message
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-900 dark:text-white">VARUN B</span>
+                <span>•</span>
+                <span>Portfolio</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="mailto:bvarunb1@gmail.com" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">bvarunb1@gmail.com</a>
+                <a href="tel:8137880602" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">+91 8137880602</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Project Preview Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm animate-fade-in">
+        <div class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl">
+            <!-- Modal Header -->
+            <div class="sticky top-0 z-20 flex items-center justify-between px-6 py-4 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-3">
+                    <span id="modal-badge" class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300">Live Simulation</span>
+                    <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Project Preview</h3>
+                </div>
+                <button onclick="closeProjectModal()" aria-label="Close Modal" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-rose-100 hover:text-rose-600 dark:hover:bg-rose-950 dark:hover:text-rose-400 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body (Populated dynamically with interactive simulation) -->
+            <div id="modal-content" class="p-6">
+                <!-- Interactive Simulation UI goes here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // --- 1. Certifications Data ---
+        const certificationsData = [
+            {
+                title: "Crash Course on Python",
+                issuer: "Google",
+                date: "April 2026",
+                category: "Programming",
+                badgeColor: "blue"
+            },
+            {
+                title: "A Tour of Google Cloud Hands-on Labs",
+                issuer: "Google",
+                date: "December 2025",
+                category: "Cloud Computing",
+                badgeColor: "blue"
+            },
+            {
+                title: "Fundamentals of UI/UX Design",
+                issuer: "Microsoft",
+                date: "December 2025",
+                category: "UI/UX Design",
+                badgeColor: "amber"
+            },
+            {
+                title: "Python for Data Science, AI & Development",
+                issuer: "IBM",
+                date: "October 2025",
+                category: "Python & AI",
+                badgeColor: "indigo"
+            },
+            {
+                title: "Google Cloud Fundamentals",
+                issuer: "Google",
+                date: "October 2025",
+                category: "Cloud Computing",
+                badgeColor: "blue"
+            },
+            {
+                title: "Generative AI: Introduction and Applications",
+                issuer: "IBM",
+                date: "September 2025",
+                category: "Generative AI",
+                badgeColor: "indigo"
+            },
+            {
+                title: "Introduction to Artificial Intelligence (AI)",
+                issuer: "IBM",
+                date: "August 2025",
+                category: "Artificial Intelligence",
+                badgeColor: "indigo"
+            },
+            {
+                title: "Introduction to AI",
+                issuer: "Google",
+                date: "August 2025",
+                category: "Artificial Intelligence",
+                badgeColor: "blue"
+            },
+            {
+                title: "Introduction to Cloud Computing",
+                issuer: "Infosys",
+                issuerFull: "Infosys Springboard",
+                date: "October 2024",
+                category: "Cloud Computing",
+                badgeColor: "cyan"
+            },
+            {
+                title: "C Programming 101",
+                issuer: "Infosys",
+                issuerFull: "Infosys Springboard",
+                date: "September 2024",
+                category: "Programming",
+                badgeColor: "cyan"
+            }
+        ];
+
+        // --- 2. Render Certifications ---
+        function renderCertifications(filter = "All") {
+            const grid = document.getElementById("certifications-grid");
+            const filtered = filter === "All"
+                ? certificationsData
+                : certificationsData.filter(cert => cert.issuer === filter);
+
+            grid.innerHTML = filtered.map(cert => {
+                const issuerLabel = cert.issuerFull || cert.issuer;
+                const colorStyles = {
+                    blue: "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/60",
+                    indigo: "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/60",
+                    amber: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/60",
+                    cyan: "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800/60"
+                }[cert.badgeColor];
+
+                return `
+                    <div class="group p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-400 dark:hover:border-brand-500 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-4 animate-fade-in">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold border ${colorStyles}">
+                                    ${issuerLabel}
+                                </span>
+                                <span class="text-xs font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                                    ${cert.date}
+                                </span>
+                            </div>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-base leading-snug group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                                ${cert.title}
+                            </h3>
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                            <span>Focus: <strong class="text-slate-700 dark:text-slate-300 font-medium">${cert.category}</strong></span>
+                            <span class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
+                                <i data-lucide="badge-check" class="w-4 h-4"></i> Verified
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            lucide.createIcons();
+        }
+
+        // Filter Button Event Listeners
+        document.querySelectorAll(".cert-filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".cert-filter-btn").forEach(b => {
+                    b.classList.remove("bg-brand-600", "text-white", "shadow-sm");
+                    b.classList.add("bg-white", "dark:bg-slate-900", "text-slate-700", "dark:text-slate-300", "border", "border-slate-200", "dark:border-slate-800");
+                });
+                btn.classList.remove("bg-white", "dark:bg-slate-900", "text-slate-700", "dark:text-slate-300", "border", "border-slate-200", "dark:border-slate-800");
+                btn.classList.add("bg-brand-600", "text-white", "shadow-sm");
+                renderCertifications(btn.dataset.filter);
+            });
+        });
+
+        // --- 3. Interactive Skill Insight ---
+        const skillDetails = {
+            "Python": "Applied in the Fitness Tracker desktop application (Tkinter + SQL) and certified via Google's Crash Course on Python & IBM's Python for Data Science, AI & Development.",
+            "C Programming": "Strong foundational programming knowledge verified through Infosys Springboard's C Programming 101 certification.",
+            "Java": "Object-oriented programming proficiency supporting backend logic and software design.",
+            "SQL": "Used for relational schema design, querying, and persistent data storage in both the Fitness Tracker and Bidding Platform projects.",
+            "Database Management": "Core architectural pillar for storing workout logs, user records, product listings, and real-time auction bids.",
+            "Generative AI": "Trained in prompt engineering, LLM foundations, and practical AI applications through IBM and Google AI certifications.",
+            "Cloud Computing": "Hands-on cloud lab experience and infrastructure fundamentals certified by Google Cloud and Infosys Springboard.",
+            "UI/UX Design": "User-centered interface design principles certified by Microsoft (Fundamentals of UI/UX Design).",
+            "Tkinter GUI": "Built responsive desktop interfaces in Python for tracking daily workouts, meals, and graphical weight trends."
+        };
+
+        function selectSkill(skillName) {
+            const insightBox = document.getElementById("skill-insight");
+            const insightText = document.getElementById("skill-insight-text");
+            insightText.innerHTML = `<strong class="text-brand-700 dark:text-brand-300">${skillName}:</strong> ${skillDetails[skillName] || "Core technical competency."}`;
+            insightBox.classList.remove("hidden");
+        }
+
+        function clearSkillInsight() {
+            document.getElementById("skill-insight").classList.add("hidden");
+        }
+
+        // --- 4. Interactive Project Previews (Fitness Tracker & Bidding Platform) ---
+        let fitnessChartInstance = null;
+        let fitnessWeights = [74.5, 74.0, 73.6, 73.1, 72.8, 72.2];
+        let fitnessLabels = ["Week 1", "Week 2", "Week 3", "Week 4", "Week 5", "Week 6"];
+
+        let currentHighestBid = 450;
+        let reservePrice = 500;
+        let bidHistory = [
+            { bidder: "Buyer_Alex", amount: 450, time: "2 mins ago" },
+            { bidder: "Buyer_Priya", amount: 410, time: "8 mins ago" },
+            { bidder: "Buyer_Rohan", amount: 350, time: "15 mins ago" }
+        ];
+
+        function openProjectModal(projectType) {
+            const modal = document.getElementById("project-modal");
+            const title = document.getElementById("modal-title");
+            const badge = document.getElementById("modal-badge");
+            const content = document.getElementById("modal-content");
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+
+            if (projectType === "fitness") {
+                title.textContent = "Fitness Tracker — Python Tkinter & SQL Simulation";
+                badge.textContent = "Interactive Graph & Log";
+                content.innerHTML = `
+                    <div class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                                <div class="text-xs text-slate-500 dark:text-slate-400">Today's Workout Schedule</div>
+                                <div class="font-bold text-slate-900 dark:text-white mt-1">Upper Body + 30m Cardio</div>
+                                <span class="inline-block mt-2 text-xs px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">SQL Record #104</span>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                                <div class="text-xs text-slate-500 dark:text-slate-400">Food Habit Target</div>
+                                <div class="font-bold text-slate-900 dark:text-white mt-1">2,150 kcal • High Protein</div>
+                                <span class="inline-block mt-2 text-xs px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">On Track</span>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                                <div class="text-xs text-slate-500 dark:text-slate-400">Net Weight Change</div>
+                                <div id="weight-delta" class="font-bold text-emerald-600 dark:text-emerald-400 mt-1">-2.3 kg (Loss Trend)</div>
+                                <span class="inline-block mt-2 text-xs px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">Plotted Live</span>
+                            </div>
+                        </div>
+
+                        <!-- Chart Container -->
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                                <h4 class="font-semibold text-sm text-slate-900 dark:text-white">Weight Progress Visualization (SQL -> Matplotlib/Graph)</h4>
+                                <div class="flex items-center gap-2">
+                                    <input type="number" id="new-weight-input" step="0.1" value="71.8" class="w-24 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white">
+                                    <button onclick="addWeightEntry()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
+                                        + Log Weight (kg)
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="h-60 w-full">
+                                <canvas id="fitnessChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                initFitnessChart();
+            } else if (projectType === "bidding") {
+                title.textContent = "Online Bidding Platform — Live Auction Sandbox";
+                badge.textContent = "Competitive Marketplace";
+                renderBiddingSandbox();
+            }
+            lucide.createIcons();
+        }
+
+        function initFitnessChart() {
+            const ctx = document.getElementById("fitnessChart").getContext("2d");
+            if (fitnessChartInstance) {
+                fitnessChartInstance.destroy();
+            }
+            const isDark = document.documentElement.classList.contains("dark");
+            fitnessChartInstance = new Chart(ctx, {
+                type: "line",
+                data: {
+                    labels: fitnessLabels,
+                    datasets: [{
+                        label: "Body Weight (kg)",
+                        data: fitnessWeights,
+                        borderColor: "#10b981",
+                        backgroundColor: "rgba(16, 185, 129, 0.15)",
+                        borderWidth: 3,
+                        pointBackgroundColor: "#10b981",
+                        pointRadius: 5,
+                        tension: 0.35,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: isDark ? "#cbd5e1" : "#334155" }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: isDark ? "#94a3b8" : "#64748b" },
+                            grid: { color: isDark ? "rgba(148, 163, 184, 0.1)" : "rgba(100, 116, 139, 0.1)" }
+                        },
+                        y: {
+                            ticks: { color: isDark ? "#94a3b8" : "#64748b" },
+                            grid: { color: isDark ? "rgba(148, 163, 184, 0.1)" : "rgba(100, 116, 139, 0.1)" }
+                        }
+                    }
+                }
+            });
+        }
+
+        function addWeightEntry() {
+            const input = document.getElementById("new-weight-input");
+            const val = parseFloat(input.value);
+            if (isNaN(val) || val < 30 || val > 250) {
+                showToast("Please enter a valid weight between 30 and 250 kg.", "error");
+                return;
+            }
+            fitnessLabels.push(`Week ${fitnessLabels.length + 1}`);
+            fitnessWeights.push(val);
+            const diff = (val - fitnessWeights[0]).toFixed(1);
+            const deltaEl = document.getElementById("weight-delta");
+            if (deltaEl) {
+                deltaEl.textContent = diff <= 0
+                    ? `${diff} kg (Loss Trend)`
+                    : `+${diff} kg (Gain Trend)`;
+            }
+            initFitnessChart();
+            showToast(`Saved ${val} kg to SQL database & updated graph!`);
+        }
+
+        function renderBiddingSandbox() {
+            const content = document.getElementById("modal-content");
+            const reserveMet = currentHighestBid >= reservePrice;
+
+            content.innerHTML = `
+                <div class="space-y-6">
+                    <!-- Listing Overview -->
+                    <div class="p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-mono uppercase text-brand-600 dark:text-brand-400 font-semibold">Active Marketplace Listing</span>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">Cloud Workstation Pro & Dev Kit</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Seller Minimum Reserve Price: <strong class="text-slate-800 dark:text-slate-200">$${reservePrice}</strong></p>
+                        </div>
+                        <div class="text-left sm:text-right">
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Current Highest Bid</div>
+                            <div class="text-2xl font-extrabold text-brand-600 dark:text-brand-400">$${currentHighestBid}</div>
+                            <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-medium ${reserveMet ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'}">
+                                ${reserveMet ? 'Reserve Price Met ✓' : 'Below Reserve Price'}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Place Bid Controls -->
+                    <div class="p-5 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-4">
+                        <label class="block text-sm font-semibold text-slate-900 dark:text-white">Place a Competitive Bid (Must exceed $${currentHighestBid})</label>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="number" id="bid-amount-input" value="${currentHighestBid + 25}" min="${currentHighestBid + 1}" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-mono text-sm">
+                            <button onclick="submitSimulatedBid()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-colors">
+                                Place Bid
+                            </button>
+                            <button onclick="acceptHighestOffer()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors">
+                                Seller: Accept Offer
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bid Ledger -->
+                    <div>
+                        <h5 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Live Bid Transaction Ledger</h5>
+                        <div class="space-y-2 max-h-44 overflow-y-auto">
+                            ${bidHistory.map((b, idx) => `
+                                <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 text-sm">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-2 h-2 rounded-full ${idx === 0 ? 'bg-emerald-500' : 'bg-slate-400'}"></span>
+                                        <span class="font-medium text-slate-800 dark:text-slate-200">${b.bidder}</span>
+                                        <span class="text-xs text-slate-400">${b.time}</span>
+                                    </div>
+                                    <span class="font-mono font-bold text-slate-900 dark:text-white">$${b.amount}</span>
+                                </div>
+                            `).join("")}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function submitSimulatedBid() {
+            const input = document.getElementById("bid-amount-input");
+            const bidVal = parseFloat(input.value);
+            if (isNaN(bidVal) || bidVal <= currentHighestBid) {
+                showToast(`Bid must be higher than current highest bid ($${currentHighestBid}).`, "error");
+                return;
+            }
+            currentHighestBid = bidVal;
+            bidHistory.unshift({ bidder: "You (Guest_Buyer)", amount: bidVal, time: "Just now" });
+            renderBiddingSandbox();
+            showToast(`Bid of $${bidVal} placed successfully!`);
+        }
+
+        function acceptHighestOffer() {
+            if (currentHighestBid < reservePrice) {
+                showToast(`Warning: Current bid ($${currentHighestBid}) is below seller's minimum reserve ($${reservePrice}).`, "error");
+                return;
+            }
+            showToast(`Seller accepted highest offer of $${currentHighestBid}! Deal closed.`);
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById("project-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        // Close modal on backdrop click or Escape key
+        document.getElementById("project-modal").addEventListener("click", (e) => {
+            if (e.target.id === "project-modal") closeProjectModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeProjectModal();
+        });
+
+        // --- 5. Clipboard Copy Helper (iFrame compatible) ---
+        function copyToClipboard(text, label) {
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                showToast(`${label} copied to clipboard: ${text}`);
+            } catch (err) {
+                showToast(`Unable to copy ${label}.`, "error");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // --- 6. Toast Notification Helper ---
+        function showToast(message, type = "success") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            const bgClass = type === "error"
+                ? "bg-rose-600 text-white"
+                : "bg-slate-900 dark:bg-white text-white dark:text-slate-900";
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${bgClass}`;
+            toast.innerHTML = `
+                <i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle'}" class="w-4 h-4 shrink-0"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove("translate-y-2", "opacity-0");
+            });
+
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-2");
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // --- 7. Contact Form Handler ---
+        document.getElementById("contact-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("sender-name").value.trim();
+            const subject = document.getElementById("message-subject").value.trim();
+            showToast(`Thank you, ${name}! Your message regarding "${subject}" has been prepared for Varun B.`);
+            e.target.reset();
+        });
+
+        // --- 8. Dark/Light Theme Toggle & Mobile Menu ---
+        const themeToggle = document.getElementById("theme-toggle");
+        const htmlEl = document.documentElement;
+
+        // Initialize theme from system preference or default dark-sleek
+        if (localStorage.theme === "dark" || (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            htmlEl.classList.add("dark");
+        } else {
+            htmlEl.classList.remove("dark");
+        }
+
+        themeToggle.addEventListener("click", () => {
+            htmlEl.classList.toggle("dark");
+            localStorage.theme = htmlEl.classList.contains("dark") ? "dark" : "light";
+            if (fitnessChartInstance) initFitnessChart();
+        });
+
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        mobileMenuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+
+        document.querySelectorAll(".mobile-link").forEach(link => {
+            link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+        });
+
+        // --- Initialize Page ---
+        window.addEventListener("DOMContentLoaded", () => {
+            renderCertifications("All");
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
